@@ -521,5 +521,149 @@
     "explanationEN": "A controlled engineering lifecycle starts with requirements and continues through design, implementation, validation, operation, troubleshooting, and optimization.",
     "explanationFR": "Un cycle d’ingénierie maîtrisé part des exigences et se poursuit par la conception, la mise en œuvre, la validation, l’exploitation, le dépannage et l’optimisation.",
     "image_path": null
+  },
+
+  {
+    "id": 27,
+    "series": "hcia-applications-data",
+    "type": "single-choice",
+    "correctAnswer": 1,
+    "questionEn": "Why are applications the starting point of the Applications and Data unit?",
+    "questionFr": "Pourquoi les applications constituent-elles le point de départ de l’unité Applications and Data ?",
+    "optionsEn": [
+      "They determine the physical cable category",
+      "They address human needs and generate information that will be represented as data",
+      "They replace all intermediate network devices",
+      "They are only concerned with screen layout"
+    ],
+    "optionsFr": [
+      "Elles déterminent la catégorie du câble physique",
+      "Elles répondent aux besoins humains et génèrent l’information qui sera représentée sous forme de données",
+      "Elles remplacent tous les équipements réseau intermédiaires",
+      "Elles concernent uniquement la mise en page de l’écran"
+    ],
+    "explanationEN": "Applications address human needs and produce meaningful information. A computer must represent that information as data before processing or transmitting it.",
+    "explanationFR": "Les applications répondent aux besoins humains et produisent une information porteuse de sens. L’ordinateur doit la représenter sous forme de données avant de la traiter ou de la transmettre.",
+    "image_path": null
+  },
+
+  {
+    "id": 28,
+    "series": "hcia-applications-data",
+    "type": "multiple-choice",
+    "correctAnswers": [0, 2],
+    "questionEn": "Which statements correctly distinguish information from data?",
+    "questionFr": "Quelles affirmations distinguent correctement l’information des données ?",
+    "optionsEn": [
+      "Information is content and meaning understandable to a user",
+      "Data is always directly understandable to humans",
+      "Data is a computer-processable representation of information",
+      "Information and data are strictly identical concepts"
+    ],
+    "optionsFr": [
+      "L’information correspond à un contenu et à un sens compréhensibles par l’utilisateur",
+      "Les données sont toujours directement compréhensibles par l’humain",
+      "Les données sont une représentation de l’information exploitable par l’ordinateur",
+      "Information et données sont des notions strictement identiques"
+    ],
+    "explanationEN": "Information carries meaning for the user, whereas data is the representation a computer can process, store, or transmit.",
+    "explanationFR": "L’information porte un sens pour l’utilisateur, tandis que les données constituent la représentation que l’ordinateur peut traiter, stocker ou transmettre.",
+    "image_path": null
+  },
+
+  {
+    "id": 29,
+    "series": "hcia-applications-data",
+    "type": "single-choice",
+    "correctAnswer": 2,
+    "questionEn": "Why is conversion required between humans and computers?",
+    "questionFr": "Pourquoi une conversion est-elle nécessaire entre l’humain et l’ordinateur ?",
+    "optionsEn": [
+      "Humans and computers use exactly the same representation",
+      "Computers can only process spoken language",
+      "Computers process binary data, while users need forms such as text, images, sound, or video",
+      "Conversion is only required when a router fails"
+    ],
+    "optionsFr": [
+      "L’humain et l’ordinateur utilisent exactement la même représentation",
+      "Les ordinateurs peuvent uniquement traiter le langage parlé",
+      "Les ordinateurs traitent des données binaires, tandis que les utilisateurs ont besoin de texte, d’images, de son ou de vidéo",
+      "La conversion est nécessaire uniquement lorsqu’un routeur tombe en panne"
+    ],
+    "explanationEN": "Computers process digital data made up of bits. Applications convert between that representation and forms that humans can understand.",
+    "explanationFR": "Les ordinateurs traitent des données numériques composées de bits. Les applications assurent la conversion entre cette représentation et les formes compréhensibles par l’humain.",
+    "image_path": null
+  },
+
+  {
+    "id": 30,
+    "series": "hcia-applications-data",
+    "type": "multiple-choice",
+    "correctAnswers": [0, 2],
+    "questionEn": "Which statements correctly describe data generation and data transmission?",
+    "questionFr": "Quelles affirmations décrivent correctement la génération et la transmission des données ?",
+    "optionsEn": [
+      "Data generation represents information in a form the computer can process",
+      "Data transmission converts routers into web servers",
+      "Data transmission carries data between devices",
+      "Data generation routes packets between networks"
+    ],
+    "optionsFr": [
+      "La génération des données représente l’information sous une forme traitable par l’ordinateur",
+      "La transmission des données transforme les routeurs en serveurs web",
+      "La transmission des données transporte les données entre des équipements",
+      "La génération des données achemine les paquets entre les réseaux"
+    ],
+    "explanationEN": "Generation creates a computer-processable representation of information; transmission moves that representation between devices.",
+    "explanationFR": "La génération crée une représentation informatique de l’information ; la transmission déplace cette représentation entre des équipements.",
+    "image_path": null
+  },
+
+  {
+    "id": 31,
+    "series": "hcia-applications-data",
+    "type": "multiple-choice",
+    "correctAnswers": [0, 1, 2],
+    "questionEn": "Which modules are present on both endpoints in Huawei’s client-server example?",
+    "questionFr": "Quels modules sont présents sur les deux extrémités dans l’exemple client-serveur de Huawei ?",
+    "optionsEn": [
+      "An application",
+      "A TCP/IP stack",
+      "A NIC driver",
+      "An intermediate switch inside each application"
+    ],
+    "optionsFr": [
+      "Une application",
+      "Une pile TCP/IP",
+      "Un pilote de carte réseau",
+      "Un switch intermédiaire à l’intérieur de chaque application"
+    ],
+    "explanationEN": "The client and server each contain an application, a TCP/IP stack, and a NIC driver. Switches and routers belong to the intermediate network.",
+    "explanationFR": "Le client et le serveur comportent chacun une application, une pile TCP/IP et un pilote de carte réseau. Les switchs et les routeurs appartiennent au réseau intermédiaire.",
+    "image_path": null
+  },
+
+  {
+    "id": 32,
+    "series": "hcia-applications-data",
+    "type": "single-choice",
+    "correctAnswer": 3,
+    "questionEn": "Why must a network engineer adopt an end-to-end view?",
+    "questionFr": "Pourquoi l’ingénieur réseau doit-il adopter une vision de bout en bout ?",
+    "optionsEn": [
+      "Because only the client application can ever fail",
+      "Because intermediate devices do not affect communication",
+      "Because observing one cable always identifies the root cause",
+      "Because communication depends on successive modules and devices from the client application to the server application"
+    ],
+    "optionsFr": [
+      "Parce que seule l’application cliente peut tomber en panne",
+      "Parce que les équipements intermédiaires n’influencent pas la communication",
+      "Parce que l’observation d’un seul câble identifie toujours la cause racine",
+      "Parce que la communication dépend de modules et d’équipements successifs entre l’application cliente et l’application serveur"
+    ],
+    "explanationEN": "End-to-end communication crosses applications, protocol stacks, NIC drivers, switches, and routers. A fault at any stage can prevent the expected information from reaching the user.",
+    "explanationFR": "La communication de bout en bout traverse les applications, les piles de protocoles, les pilotes, les switchs et les routeurs. Une panne à n’importe quelle étape peut empêcher l’information attendue d’atteindre l’utilisateur.",
+    "image_path": null
   }
 ]

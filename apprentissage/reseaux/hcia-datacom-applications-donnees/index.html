@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://www.gstatic.com https://apis.google.com https://accounts.google.com https://www.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://cdnjs.cloudflare.com https://unpkg.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.firebaseapp.com https://www.google-analytics.com https://analytics.google.com; frame-src 'self' https://accounts.google.com https://apis.google.com https://www.google.com https://*.firebaseapp.com; form-action 'self' https://formspree.io https://accounts.google.com; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HCIA-Datacom : applications, information et données — TianSemi</title>
+    <meta name="description" content="Comprendre comment les applications transforment l’information en données et les transmettent de bout en bout entre un client web et un serveur web.">
+    <link rel="canonical" href="https://tiansemi.github.io/apprentissage/reseaux/hcia-datacom-applications-donnees/">
+    <link rel="alternate" hreflang="fr" href="https://tiansemi.github.io/apprentissage/reseaux/hcia-datacom-applications-donnees/">
+    <link rel="alternate" hreflang="x-default" href="https://tiansemi.github.io/apprentissage/reseaux/hcia-datacom-applications-donnees/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TianSemi">
+    <meta property="og:title" content="HCIA-Datacom : applications, information et données">
+    <meta property="og:description" content="Des besoins humains à la transmission client-serveur : découvrez le rôle des applications, des données et du réseau intermédiaire.">
+    <meta property="og:url" content="https://tiansemi.github.io/apprentissage/reseaux/hcia-datacom-applications-donnees/">
+    <meta property="og:image" content="https://tiansemi.github.io/assets/images/hcia-datacom-applications-human-needs.webp">
+    <meta property="article:published_time" content="2026-08-10">
+    <meta property="article:author" content="MOULO OHOLO Jean Noel">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HCIA-Datacom : applications, information et données">
+    <meta name="twitter:description" content="Un cours visuel avec six flashcards et un quiz bilingue sur l’information, les données et leur transmission.">
+    <meta name="twitter:image" content="https://tiansemi.github.io/assets/images/hcia-datacom-applications-human-needs.webp">
+    <link rel="shortcut icon" href="../../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/navigation.min.css">
+    <link rel="stylesheet" href="../../../assets/css/learning.min.css">
+    <link rel="stylesheet" href="../../../assets/css/network-engineering.min.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "HCIA-Datacom : applications, information et données",
+        "description": "Comprendre la relation entre applications, information, données et transmission client-serveur.",
+        "learningResourceType": ["Article", "Flashcards"],
+        "educationalLevel": "Beginner",
+        "inLanguage": ["fr", "en"],
+        "isBasedOn": "Huawei HCIA-Datacom V2.0 Training Material, pages 46-52",
+        "author": {"@type": "Person", "name": "MOULO OHOLO Jean Noel"},
+        "publisher": {"@type": "Organization", "name": "TianSemi", "url": "https://tiansemi.github.io/"},
+        "url": "https://tiansemi.github.io/apprentissage/reseaux/hcia-datacom-applications-donnees/"
+      }
+    </script>
+    <script type="application/ld+json" data-schema="breadcrumb">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://tiansemi.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "Apprentissage", "item": "https://tiansemi.github.io/apprentissage/"},
+          {"@type": "ListItem", "position": 3, "name": "Réseaux", "item": "https://tiansemi.github.io/apprentissage/reseaux/"},
+          {"@type": "ListItem", "position": 4, "name": "Applications et données", "item": "https://tiansemi.github.io/apprentissage/reseaux/hcia-datacom-applications-donnees/"}
+        ]
+      }
+    </script>
+  </head>
+  <body class="dark_theme">
+    <div data-site-nav data-site-root="../../../"></div>
+
+    <main class="learning-page">
+      <div class="learning-shell">
+        <article class="learning-article" data-applications-data-lesson>
+          <header class="learning-article__header">
+            <p class="learning-eyebrow">Huawei HCIA-Datacom · Unité 1.2.1</p>
+            <h1>Applications et données : de l’information à la transmission.</h1>
+            <p class="learning-article__lead">
+              Avant d’étudier les couches, les protocoles et l’encapsulation, il faut comprendre ce que les applications produisent et ce que le réseau transporte réellement.
+            </p>
+            <div class="learning-article__meta" aria-label="Métadonnées de la ressource">
+              <span class="learning-tag">Durée : 12 min</span>
+              <span class="learning-tag">Niveau : HCIA</span>
+              <span class="learning-tag">6 flashcards</span>
+              <span class="learning-tag">Quiz bilingue</span>
+            </div>
+          </header>
+
+          <div class="learning-article__grid">
+            <div class="learning-prose">
+              <section aria-labelledby="course-place-title">
+                <h2 id="course-place-title">1. Place dans le cours</h2>
+                <p>L’unité <strong>1.2.1 Applications and Data</strong> ouvre l’étude des modèles de référence réseau. Son objectif est de définir les données et de présenter le principe général de leur transmission.</p>
+                <p>Les modèles de référence, les protocoles standards, l’encapsulation et la décapsulation sont étudiés dans les unités suivantes.</p>
+              </section>
+
+              <section aria-labelledby="human-needs-title">
+                <h2 id="human-needs-title">2. Des besoins humains aux applications</h2>
+                <p>Les applications répondent à différents besoins humains. Huawei prend notamment comme exemples :</p>
+                <ul>
+                  <li>la navigation web ;</li>
+                  <li>le jeu en ligne ;</li>
+                  <li>la diffusion de vidéos.</li>
+                </ul>
+                <p>L’utilisation d’une application génère de l’<strong>information</strong>. Cette information peut prendre plusieurs formes : texte, image, son ou vidéo.</p>
+                <figure class="network-visual">
+                  <img src="../../../assets/images/hcia-datacom-applications-human-needs.webp" width="1600" height="900" loading="eager" decoding="async" alt="Trois usages d’applications : navigation web, jeu en ligne et vidéo en streaming.">
+                  <figcaption>Trois besoins couverts par des applications : consulter des informations sur le Web, jouer en ligne et regarder une vidéo en streaming.</figcaption>
+                </figure>
+              </section>
+
+              <section aria-labelledby="information-data-title">
+                <h2 id="information-data-title">3. De l’information aux données</h2>
+                <p>Dans le domaine informatique, Huawei présente les <strong>données</strong> comme le support de l’information. Un ordinateur traite des données numériques composées de <code>0</code> et de <code>1</code>, mais il n’interprète pas directement les formes d’information utilisées par l’humain.</p>
+                <p>Inversement, les données doivent être converties sous une forme compréhensible par l’être humain.</p>
+                <div class="learning-table-wrap">
+                  <table class="learning-table">
+                    <thead><tr><th>Opération</th><th>Sens dans le cours Huawei</th><th>Exemple simple</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Génération des données</strong></td><td>L’information est représentée sous une forme que l’ordinateur peut traiter.</td><td>Le texte saisi dans un navigateur est encodé en données numériques.</td></tr>
+                      <tr><td><strong>Transmission des données</strong></td><td>Les données produites par une application sont transportées entre des équipements.</td><td>Une requête web est envoyée du poste client vers un serveur.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>L’<strong>information</strong> correspond au contenu et au sens ; les <strong>données</strong> correspondent à sa représentation exploitable par le système informatique.</p>
+              </section>
+
+              <section aria-labelledby="end-to-end-title">
+                <h2 id="end-to-end-title">4. Transmission de bout en bout</h2>
+                <p>La plupart des applications doivent transmettre leurs données entre plusieurs équipements. Huawei utilise l’exemple d’un <strong>client web</strong> qui envoie des données à un <strong>serveur web</strong>.</p>
+                <figure class="network-visual">
+                  <img src="../../../assets/images/hcia-datacom-web-data-transmission-path-fr.webp" data-src-fr="../../../assets/images/hcia-datacom-web-data-transmission-path-fr.webp" data-src-en="../../../assets/images/hcia-datacom-web-data-transmission-path-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Transmission de données entre un client web et un serveur web à travers des switchs, des routeurs et Internet.">
+                  <figcaption>Vue de bout en bout du client web, des équipements réseau intermédiaires et du serveur web.</figcaption>
+                </figure>
+                <div class="learning-table-wrap">
+                  <table class="learning-table">
+                    <thead><tr><th>Élément</th><th>Rôle dans le trajet</th></tr></thead>
+                    <tbody>
+                      <tr><td>Navigateur web</td><td>Produit la demande du client et présente l’information reçue.</td></tr>
+                      <tr><td>Pile TCP/IP du client</td><td>Applique les protocoles nécessaires à la communication.</td></tr>
+                      <tr><td>Pilote de la carte réseau</td><td>Relie le traitement logiciel à l’interface réseau du poste.</td></tr>
+                      <tr><td>Switchs</td><td>Transfèrent les données sur les réseaux locaux traversés.</td></tr>
+                      <tr><td>Routeurs</td><td>Acheminent les données entre des réseaux différents.</td></tr>
+                      <tr><td>Pile TCP/IP du serveur</td><td>Reçoit et traite les données destinées au serveur.</td></tr>
+                      <tr><td>Programme serveur web</td><td>Interprète la demande et produit la réponse applicative.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section aria-labelledby="process-title">
+                <h2 id="process-title">5. Lecture du processus étape par étape</h2>
+                <ol class="network-responsibilities">
+                  <li>L’utilisateur exprime un besoin au moyen du navigateur.</li>
+                  <li>Le navigateur génère les données correspondant à la demande.</li>
+                  <li>La pile TCP/IP et le pilote de la carte réseau préparent leur transmission.</li>
+                  <li>Les switchs et les routeurs transfèrent les données dans le réseau intermédiaire.</li>
+                  <li>Le pilote et la pile TCP/IP du serveur remettent les données au programme serveur web.</li>
+                  <li>Le serveur interprète la demande et génère une réponse.</li>
+                  <li>Le processus inverse permet au navigateur de restituer une information compréhensible à l’utilisateur.</li>
+                </ol>
+              </section>
+
+              <section aria-labelledby="engineer-view-title">
+                <h2 id="engineer-view-title">6. Point de vue de l’ingénieur réseau</h2>
+                <p>L’ingénieur réseau ne doit pas observer uniquement un câble, un switch ou un routeur isolé. Il doit comprendre la chaîne complète qui relie l’application cliente à l’application serveur.</p>
+                <p>Il doit savoir identifier les deux extrémités, les applications qui produisent ou consomment les données, les modules réseau présents sur les extrémités et les équipements intermédiaires qui assurent le transfert.</p>
+              </section>
+
+              <section aria-labelledby="practice-title">
+                <h2 id="practice-title">7. Mise en situation TianSemi</h2>
+                <p>Un utilisateur ouvre une page web depuis son ordinateur. Le serveur est hébergé sur un autre réseau et le trafic traverse un switch local ainsi que plusieurs routeurs.</p>
+                <p>Reproduisez le trajet ci-dessous sur papier ou dans un outil de dessin, puis indiquez quels éléments produisent l’information, préparent les données ou les transfèrent.</p>
+                <pre class="learning-code" role="region" aria-label="Chemin client-serveur" data-code-label="Chemin client-serveur"><code>Navigateur → pile TCP/IP → pilote de carte réseau
+           → switch → routeur(s) → switch
+           → pilote de carte réseau → pile TCP/IP → serveur web</code></pre>
+              </section>
+
+              <section class="revision-section" aria-labelledby="revision-title">
+                <div class="revision-intro">
+                  <p class="learning-eyebrow">Révision TianSemi</p>
+                  <h2 id="revision-title">6 flashcards pour vérifier votre compréhension</h2>
+                  <p>Essayez de répondre avant d’ouvrir chaque carte. Utilisez ensuite le quiz bilingue pour passer d’une restitution libre à une évaluation guidée.</p>
+                  <div class="revision-toolbar" aria-label="Contrôles des flashcards">
+                    <button type="button" data-reveal-all>Révéler toutes les réponses</button>
+                    <button type="button" data-reset-cards>Réinitialiser les cartes</button>
+                  </div>
+                </div>
+
+                <div class="revision-grid">
+                  <article class="revision-card" data-revision-card>
+                    <button class="revision-card__trigger" type="button" aria-expanded="false" aria-controls="applications-answer-1">
+                      <span class="revision-card__number">Carte 1</span>
+                      <span class="revision-card__question">Pourquoi les applications constituent-elles le point de départ de cette unité ?</span>
+                      <span class="revision-card__hint">Afficher la réponse</span>
+                    </button>
+                    <div class="revision-card__answer" id="applications-answer-1" hidden><p>Les applications répondent aux besoins humains et génèrent l’information qui devra ensuite être représentée et transportée sous forme de données.</p></div>
+                  </article>
+
+                  <article class="revision-card" data-revision-card>
+                    <button class="revision-card__trigger" type="button" aria-expanded="false" aria-controls="applications-answer-2">
+                      <span class="revision-card__number">Carte 2</span>
+                      <span class="revision-card__question">Quelle différence faut-il établir entre information et données ?</span>
+                      <span class="revision-card__hint">Afficher la réponse</span>
+                    </button>
+                    <div class="revision-card__answer" id="applications-answer-2" hidden><p>L’information correspond au contenu compréhensible et à son sens ; les données sont sa représentation exploitable par un système informatique.</p></div>
+                  </article>
+
+                  <article class="revision-card" data-revision-card>
+                    <button class="revision-card__trigger" type="button" aria-expanded="false" aria-controls="applications-answer-3">
+                      <span class="revision-card__number">Carte 3</span>
+                      <span class="revision-card__question">Pourquoi une conversion est-elle nécessaire entre l’humain et l’ordinateur ?</span>
+                      <span class="revision-card__hint">Afficher la réponse</span>
+                    </button>
+                    <div class="revision-card__answer" id="applications-answer-3" hidden><p>L’ordinateur traite des données numériques composées de <code>0</code> et de <code>1</code>, tandis que l’utilisateur a besoin d’une représentation comme du texte, une image, un son ou une vidéo.</p></div>
+                  </article>
+
+                  <article class="revision-card" data-revision-card>
+                    <button class="revision-card__trigger" type="button" aria-expanded="false" aria-controls="applications-answer-4">
+                      <span class="revision-card__number">Carte 4</span>
+                      <span class="revision-card__question">Quelle différence existe-t-il entre génération des données et transmission des données ?</span>
+                      <span class="revision-card__hint">Afficher la réponse</span>
+                    </button>
+                    <div class="revision-card__answer" id="applications-answer-4" hidden><p>La génération représente l’information sous forme de données ; la transmission transporte ces données entre des équipements.</p></div>
+                  </article>
+
+                  <article class="revision-card" data-revision-card>
+                    <button class="revision-card__trigger" type="button" aria-expanded="false" aria-controls="applications-answer-5">
+                      <span class="revision-card__number">Carte 5</span>
+                      <span class="revision-card__question">Quels modules sont présents sur le client et sur le serveur dans l’exemple Huawei ?</span>
+                      <span class="revision-card__hint">Afficher la réponse</span>
+                    </button>
+                    <div class="revision-card__answer" id="applications-answer-5" hidden><p>Chaque extrémité comporte une application, une pile TCP/IP et un pilote de carte réseau : navigateur côté client et programme serveur web côté serveur.</p></div>
+                  </article>
+
+                  <article class="revision-card" data-revision-card>
+                    <button class="revision-card__trigger" type="button" aria-expanded="false" aria-controls="applications-answer-6">
+                      <span class="revision-card__number">Carte 6</span>
+                      <span class="revision-card__question">Pourquoi l’ingénieur réseau doit-il adopter une vision de bout en bout ?</span>
+                      <span class="revision-card__hint">Afficher la réponse</span>
+                    </button>
+                    <div class="revision-card__answer" id="applications-answer-6" hidden><p>Parce que la communication dépend de plusieurs modules et équipements successifs entre l’application cliente et l’application serveur.</p></div>
+                  </article>
+                </div>
+
+                <div class="quiz-bridge">
+                  <h3>Passer au quiz bilingue</h3>
+                  <p>Les mêmes objectifs sont disponibles sous forme de questions à choix en français et en anglais.</p>
+                  <div class="learning-actions">
+                    <a class="learning-button learning-button--primary" href="../../quiz/?serie=hcia-applications-data">Lancer les 6 questions</a>
+                    <a class="learning-button" href="../../quiz/">Ouvrir le quiz général</a>
+                  </div>
+                </div>
+              </section>
+
+              <section aria-labelledby="references-title">
+                <h2 id="references-title">Références</h2>
+                <p class="source-note">Cette ressource est une synthèse pédagogique originale TianSemi fondée sur le <em>Huawei HCIA-Datacom V2.0 Training Material</em>, pages PDF 46 à 52. Le Lab Guide ne propose aucun laboratoire dédié à cette unité théorique.</p>
+              </section>
+            </div>
+
+            <aside class="learning-aside" aria-label="Résumé de la ressource HCIA-Datacom">
+              <div class="learning-aside__card">
+                <h2>À retenir</h2>
+                <ul>
+                  <li>Une application répond à un besoin humain et génère de l’information.</li>
+                  <li>Les données sont une représentation informatique de l’information.</li>
+                  <li>La génération et la transmission des données sont deux opérations distinctes.</li>
+                  <li>La communication doit être comprise de bout en bout.</li>
+                </ul>
+              </div>
+              <div class="learning-aside__card">
+                <h2>Source officielle</h2>
+                <p>Huawei HCIA-Datacom V2.0 Training Material, unité 1.2.1, pages PDF 46 à 52.</p>
+              </div>
+              <div class="learning-aside__card">
+                <h2>Continuer</h2>
+                <p>Poursuivez avec les modèles de référence réseau ou vérifiez immédiatement vos acquis.</p>
+                <div class="learning-actions">
+                  <a class="learning-button learning-button--primary" href="../../quiz/?serie=hcia-applications-data">Faire le quiz</a>
+                  <a class="learning-button" href="../">Retour Réseaux</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <script src="../../../assets/js/navigation.min.js"></script>
+    <script src="../../../assets/js/learning.min.js"></script>
+    <script src="../../../assets/js/applications-data.min.js?v=20260810-publish4"></script>
+    <script src="../../../assets/js/i18n.min.js?v=20260810-publish2"></script>
+  </body>
+</html>
