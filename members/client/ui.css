@@ -33,6 +33,11 @@
   background: #203e51;
   color: white;
 }
+/* The portal's skip link sits above its header, alongside the member controls. */
+.site-nav__skip:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
 .ts-access {
   max-width: 48rem;
   padding: 2rem;
