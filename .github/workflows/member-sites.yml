@@ -1,0 +1,61 @@
+name: Sites membres
+on:
+  workflow_call:
+    inputs:
+      site:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.MEMBERS_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    concurrency:
+      group: member-pages-${{ github.repository }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: source, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          repository: tiansemi/tiansemi.github.io
+          ref: ${{ inputs.site == 'portal' && github.sha || 'main' }}
+          path: tooling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        if: inputs.site == 'course'
+        with: {python-version: '3.12'}
+      - if: inputs.site == 'course'
+        run: |
+          pip install -r source/requirements.txt
+          python -m mkdocs build -f source/mkdocs.yml -d "$RUNNER_TEMP/course"
+      - name: Construire les deux sorties
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          npm ci --prefix tooling/members
+          npm ci --prefix tooling/members/backend
+          node --test tooling/members/backend/handler.test.js
+          src=source
+          if [ "$SITE" = course ]; then src="$RUNNER_TEMP/course"; fi
+          node tooling/members/build.mjs "$SITE" "$src" "$RUNNER_TEMP/member-build"
+          node tooling/members/check-build.mjs "$SITE" "$RUNNER_TEMP/member-build"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/member-build/public
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.MEMBERS_WIF_PROVIDER }}
+          service_account: members-publisher@tiansemi-github-io-ef0f9.iam.gserviceaccount.com
+      - name: Publier intégralement les fichiers privés puis activer la version
+        env:
+          SITE: ${{ inputs.site }}
+        run: node tooling/members/backend/publish.js "$SITE" "$RUNNER_TEMP/member-build/private"
+      - uses: actions/deploy-pages@v4

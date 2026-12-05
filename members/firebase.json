@@ -1,0 +1,19 @@
+{
+  "functions": [
+    {
+      "source": "backend",
+      "codebase": "members",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log"
+      ]
+    }
+  ],
+  "firestore": [
+    {
+      "database": "tiansemi-membres",
+      "rules": "firestore.rules"
+    }
+  ]
+}

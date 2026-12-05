@@ -1,0 +1,104 @@
+#ts-member-tools,
+.ts-access,
+#ts-member-dialog {
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  color: #213746;
+}
+#ts-member-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding: 0.5rem;
+  background: #f8f6ee;
+  border-bottom: 1px solid #c3ccc9;
+  position: relative;
+  z-index: 1;
+}
+#ts-member-tools button,
+#ts-member-dialog button {
+  font: inherit;
+  border: 1px solid #244a60;
+  border-radius: 0.35rem;
+  padding: 0.38rem 0.82rem;
+  color: #173d51;
+  background: #fff;
+  cursor: pointer;
+}
+#ts-member-tools button:first-child,
+#ts-member-dialog button[type='submit'] {
+  background: #203e51;
+  color: white;
+}
+.ts-access {
+  max-width: 48rem;
+  padding: 2rem;
+  margin: auto;
+}
+.ts-course {
+  margin: 0;
+  background: #faf8f1;
+  color: #272b2d;
+}
+.ts-course .ts-access {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+.ts-course h1 {
+  font:
+    600 clamp(1.8rem, 4vw, 2.6rem) / 1.2 Georgia,
+    serif;
+}
+.ts-course a {
+  color: #205578;
+  text-underline-offset: 0.15em;
+}
+#ts-member-dialog {
+  background: #fffdf7;
+  border: 1px solid #84939a;
+  border-radius: 0.65rem;
+  padding: 1.4rem;
+  width: min(26rem, 90vw);
+  max-height: 90vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+#ts-member-dialog::backdrop {
+  background: #132431a8;
+}
+#ts-member-dialog form,
+#ts-member-dialog label {
+  display: grid;
+  gap: 0.35rem;
+}
+#ts-member-dialog form {
+  gap: 1rem;
+}
+#ts-member-dialog input {
+  font: inherit;
+  border: 1px solid #77868e;
+  border-radius: 0.25rem;
+  background: white;
+  color: #152c3a;
+  padding: 0.55rem;
+  min-width: 0;
+}
+#ts-member-dialog h2 {
+  margin: 0.45rem 0 1rem;
+  font:
+    600 1.5rem Georgia,
+    serif;
+}
+#ts-member-dialog [role='status']:empty {
+  display: none;
+}
+#ts-member-dialog [data-close] {
+  float: right;
+}
+#ts-member-tools [hidden],
+#ts-member-dialog [hidden] {
+  display: none;
+}

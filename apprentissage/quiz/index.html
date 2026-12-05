@@ -68,57 +68,6 @@
           <a href="../../index.html">TianSemi<span>.</span></a>
         </h1>
         <div class="navbar-actions">
-          <!-- Login UI -->
-          <div id="login-ui" class="auth-section">
-            <button
-              onclick="loginWithGoogle()"
-              class="btn-auth"
-              data-i18n="btn-signin"
-            >
-              <ion-icon name="logo-google"></ion-icon>
-              <span>Sign in with Google</span>
-            </button>
-          </div>
-
-          <!-- Protected content for logged-in users -->
-          <div
-            id="protected-content"
-            class="auth-section user-profile"
-            style="display: none"
-          >
-            <div class="user-dropdown">
-              <div class="user-trigger" onclick="toggleUserDropdown()">
-                <img
-                  src=""
-                  alt="User Avatar"
-                  class="user-avatar"
-                  width="40"
-                  height="40"
-                  loading="lazy"
-                  decoding="async"
-                  style="display: none"
-                />
-                <div class="user-info">
-                  <span class="welcome-user"></span>
-                </div>
-                <ion-icon
-                  name="chevron-down-outline"
-                  class="dropdown-arrow"
-                ></ion-icon>
-              </div>
-              <div class="user-dropdown-menu" id="user-dropdown-menu">
-                <button
-                  onclick="signOut()"
-                  class="dropdown-item"
-                  data-i18n="btn-signout"
-                >
-                  <ion-icon name="log-out-outline"></ion-icon>
-                  <span>Sign Out</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
           <select name="language" id="lang">
             <option value="en">En</option>
             <option value="fr">Fr</option>
@@ -444,7 +393,6 @@
       referrerpolicy="no-referrer"
     ></script>
     <script src="../../assets/js/navigation.min.js"></script>
-    <script type="module" src="../../assets/js/firebase.min.js"></script>
     <script src="../../assets/js/script.min.js"></script>
     <script src="../../assets/js/quiz.min.js"></script>
     <script src="../../assets/js/i18n.min.js"></script>

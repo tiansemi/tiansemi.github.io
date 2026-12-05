@@ -1,0 +1,13 @@
+name: Portail TianSemi
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  member-site:
+    uses: ./.github/workflows/member-sites.yml
+    with: {site: portal}

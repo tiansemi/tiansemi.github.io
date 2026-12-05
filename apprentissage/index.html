@@ -63,31 +63,6 @@
             <a class="learning-button" href="toeic/">Réviser le TOEIC</a>
           </div>
 
-          <div class="learning-auth-card" data-learning-auth data-auth-state="loading" aria-live="polite">
-            <div data-learning-auth-guest>
-              <span class="learning-level">Espace membre</span>
-              <h2>Bienvenue sur la plateforme.</h2>
-              <p>
-                Connectez-vous avec Google pour que TianSemi reconnaisse votre profil. Le suivi de progression sera
-                ajouté dans une phase future ; aucune donnée de progression n’est enregistrée ici.
-              </p>
-              <button class="learning-button learning-button--primary" type="button" onclick="loginWithGoogle()">
-                Se connecter avec Google
-              </button>
-            </div>
-            <div data-learning-auth-member hidden>
-              <span class="learning-level">Profil reconnu</span>
-              <h2>Bonjour <span data-learning-auth-name></span>, prêt à progresser ?</h2>
-              <p>
-                Votre session Google est active. Pour l’instant, la plateforme personnalise uniquement l’accueil ;
-                le suivi de progression sera ajouté dans une évolution dédiée.
-              </p>
-              <div class="learning-actions">
-                <a class="learning-button learning-button--primary" href="#filieres">Continuer mon parcours</a>
-                <button class="learning-button learning-button--danger" type="button" onclick="signOut()">Se déconnecter</button>
-              </div>
-            </div>
-          </div>
         </section>
 
         <section class="learning-section" id="filieres" aria-labelledby="tracks-title">
@@ -224,7 +199,6 @@
     </main>
 
     <script src="../assets/js/navigation.min.js"></script>
-    <script type="module" src="../assets/js/firebase.min.js"></script>
     <script src="../assets/js/i18n.min.js"></script>
   </body>
 </html>

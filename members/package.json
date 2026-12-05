@@ -1,0 +1,9 @@
+{
+  "name": "tiansemi-member-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "firebase": "12.15.0",
+    "esbuild": "^0.25.12"
+  }
+}
