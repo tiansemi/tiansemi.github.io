@@ -42,7 +42,7 @@ jobs:
         run: |
           npm ci --prefix tooling/members
           npm ci --prefix tooling/members/backend
-          node --test tooling/members/backend/handler.test.js
+          node --test tooling/members/inscription.test.mjs
           src=source
           if [ "$SITE" = course ]; then src="$RUNNER_TEMP/course"; fi
           node tooling/members/build.mjs "$SITE" "$src" "$RUNNER_TEMP/member-build"
@@ -54,8 +54,8 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.MEMBERS_WIF_PROVIDER }}
           service_account: members-publisher@tiansemi-github-io-ef0f9.iam.gserviceaccount.com
-      - name: Publier intégralement les fichiers privés puis activer la version
+      - name: Enregistrer les clés avant publication des fichiers chiffrés
         env:
           SITE: ${{ inputs.site }}
-        run: node tooling/members/backend/publish.js "$SITE" "$RUNNER_TEMP/member-build/private"
+        run: node tooling/members/backend/publish.js "$RUNNER_TEMP/member-build/cles-privees.json"
       - uses: actions/deploy-pages@v4

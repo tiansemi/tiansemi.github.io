@@ -1,5 +1,6 @@
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
-import { auth, authorized, gateway } from './auth.js';
+import { auth, hasAccess } from './auth.js';
+import { contactUrl, inscriptionUrl } from './whatsapp.js';
 import { isProtected } from './routes.js';
 
 const shell = document.body.hasAttribute('data-member-locked');
@@ -22,8 +23,14 @@ const dialog = document.createElement('dialog');
 dialog.id = 'ts-member-dialog';
 dialog.setAttribute('aria-labelledby', 'ts-member-heading');
 dialog.innerHTML =
-  '<button type="button" data-close aria-label="Fermer">Fermer</button><h2 id="ts-member-heading"></h2><form><label data-name>Nom complet<input name="name" autocomplete="name" maxlength="120"></label><label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label data-phone>WhatsApp avec indicatif du pays<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+225…" maxlength="30"></label><label data-code>Code personnel<input name="code" type="password" autocomplete="current-password"></label><button type="submit"></button></form><p role="status" aria-live="polite"></p>';
+  '<button type="button" data-close aria-label="Fermer">Fermer</button><h2 id="ts-member-heading"></h2><p data-wave hidden>Le paiement de l’inscription se fait par Wave. Envoyez votre demande à TianSemi sur WhatsApp pour recevoir le montant et les instructions de paiement. Votre accès sera activé après vérification du règlement.</p><form><label data-name>Nom complet<input name="name" autocomplete="name" maxlength="120"></label><label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label data-phone>WhatsApp avec indicatif du pays<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+225…" maxlength="30"></label><label data-code>Code personnel<input name="code" type="password" autocomplete="current-password"></label><button type="submit"></button></form><p role="status" aria-live="polite"></p>';
 document.body.append(dialog);
+const contact = document.createElement('a');
+contact.href = contactUrl(
+  'Bonjour TianSemi, je voudrais des renseignements sur l’inscription et le paiement par Wave.',
+);
+contact.textContent = 'Contacter directement TianSemi sur WhatsApp';
+dialog.querySelector('[data-wave]').append(document.createElement('br'), contact);
 const form = dialog.querySelector('form');
 const status = dialog.querySelector('[role=status]');
 const action = form.querySelector('[type=submit]');
@@ -34,6 +41,7 @@ function show(next) {
   status.textContent = '';
   form.hidden = false;
   const register = next === 'register';
+  dialog.querySelector('[data-wave]').hidden = !register;
   for (const [field, needed] of [
     ['name', register],
     ['phone', register],
@@ -46,7 +54,7 @@ function show(next) {
   dialog.querySelector('h2').textContent = register
     ? 'Demander mon inscription'
     : 'Connexion membre';
-  action.textContent = register ? 'Envoyer ma demande' : 'Se connecter';
+  action.textContent = register ? 'Continuer sur WhatsApp' : 'Se connecter';
   if (!dialog.open) dialog.showModal();
   form.querySelector('label:not([hidden]) input').focus();
 }
@@ -87,10 +95,11 @@ logout.onclick = leave;
 let leaving = false;
 let signingIn = false;
 async function refresh(user) {
-  const valid = Boolean(user && (await authorized('/session')).ok);
+  const valid = await hasAccess(user);
   login.hidden = register.hidden = valid;
   logout.hidden = !user;
-  if (locked && user && !valid) status.textContent = 'L’accès membre est en attente ou inactif. Contactez TianSemi.';
+  if (locked && user && !valid)
+    status.textContent = 'L’accès membre est en attente ou inactif. Contactez TianSemi.';
   if (valid && locked && (await workerReady)) location.reload();
   if (!valid && privatePage) location.reload();
   return valid;
@@ -112,24 +121,15 @@ form.onsubmit = async (event) => {
   const data = new FormData(form);
   try {
     if (mode === 'register') {
-      const response = await fetch(gateway + '/demandes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          whatsapp: data.get('whatsapp'),
-        }),
+      const number = String(data.get('whatsapp')).replace(/[ ()-]/g, '');
+      if (!/^\+[1-9]\d{7,14}$/.test(number))
+        throw new Error('Indiquez votre numéro WhatsApp avec son indicatif pays.');
+      const url = inscriptionUrl({
+        name: String(data.get('name')),
+        email: String(data.get('email')),
+        whatsapp: number,
       });
-      if (!response.ok)
-        throw new Error(
-          response.status === 429
-            ? 'Trop de demandes. Réessayez plus tard.'
-            : 'Vérifiez les coordonnées et le numéro avec son indicatif.',
-        );
-      form.hidden = true;
-      status.textContent =
-        'Demande reçue. TianSemi vous contactera pour le règlement et l’activation de votre accès.';
+      location.assign(url);
     } else {
       if (!(await workerReady))
         throw new Error(

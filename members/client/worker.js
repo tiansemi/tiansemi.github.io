@@ -1,4 +1,5 @@
-import { authorized } from './auth.js';
+import { auth, getDocument } from './auth.js';
+import { readAsset } from './asset.js';
 // Produced from the two deployment contracts. Only the two sites opt in.
 import { isProtected } from './routes.js';
 self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
@@ -11,9 +12,10 @@ async function deliver(request, url) {
     url.pathname += '/';
     return Response.redirect(url.href, 302);
   }
-  const answer = await authorized('/fichier?' + new URLSearchParams({ path }), {
-    method: request.method,
-  });
+  await auth.authStateReady();
+  const answer = auth.currentUser
+    ? await readAsset(request, url, getDocument)
+    : new Response(null, { status: 401 });
   if ([401, 403].includes(answer.status) && request.mode === 'navigate') {
     const shell = await fetch('/espace-membre/verrou.html', { cache: 'no-store' });
     return new Response(shell.body, {

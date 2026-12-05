@@ -1,7 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The gateway uses Admin SDK. Members never access these collections directly.
-    match /{document=**} { allow read, write: if false; }
+    function passwordUser() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    match /membres/{uid} {
+      allow get: if passwordUser() && request.auth.uid == uid && resource.data.actif == true;
+    }
+    match /clesContenu/{id} {
+      allow get: if passwordUser() && get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.actif == true;
+    }
   }
 }

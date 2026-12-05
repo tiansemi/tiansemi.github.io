@@ -27,6 +27,7 @@ const owned = new Set([
   '404.html',
 ]);
 export function isProtected(path) {
+  if (/^\/(?:hcia-datacom-fr\/)?contenu-chiffre\/[a-f0-9]{64}\.bin$/.test(path)) return false;
   if (publicFiles.has(path) || path === '/hcia-datacom-fr' || path.startsWith('/espace-membre/'))
     return false;
   return owned.has(path.split('/')[1]);

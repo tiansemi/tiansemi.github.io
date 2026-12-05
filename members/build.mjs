@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, readdir, copyFile, stat } from 'node:fs/pro
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { seal } from './seal.mjs';
 import { homeFiles } from './client/routes.js';
 
 const [site, sourceArg, outputArg] = process.argv.slice(2);
@@ -25,7 +26,7 @@ function page(html, privatePage = false) {
   return html
     .replace(
       /connect-src 'self'/g,
-      "connect-src 'self' https://europe-west1-tiansemi-github-io-ef0f9.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com",
+      "connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com",
     )
     .replace(/<\/head>/i, hooks + '</head>')
     .replace(/<body\b/i, privatePage ? '<body data-member-private' : '<body');
@@ -89,6 +90,7 @@ function landingDictionary(js, home) {
     })
     .join('\n');
 }
+const keys = {};
 for await (const key of walk()) {
   let data = await readFile(path.join(source, key));
   if (key === 'index.html') {
@@ -126,6 +128,9 @@ for await (const key of walk()) {
     data = page(data.toString(), true);
     if (key !== '404.html') await save(pub, key, shell);
   }
+  const asset = seal(site, key, Buffer.from(data));
+  keys[asset.id] = asset.record;
+  await save(pub, 'contenu-chiffre/' + asset.filename, asset.payload);
   await save(priv, key, data);
 }
 if (
@@ -139,3 +144,5 @@ if (
   ).size
 )
   throw Error('Contenu privé manquant');
+
+await save(output, 'cles-privees.json', JSON.stringify(keys));

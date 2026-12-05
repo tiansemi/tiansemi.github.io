@@ -10,18 +10,27 @@ const config = {
 export const auth = initializeAuth(initializeApp(config, 'tiansemi-membres'), {
   persistence: indexedDBLocalPersistence,
 });
-export const gateway =
-  'https://europe-west1-tiansemi-github-io-ef0f9.cloudfunctions.net/memberGateway';
-export async function authorized(path, options = {}) {
+const documents =
+  'https://firestore.googleapis.com/v1/projects/' +
+  config.projectId +
+  '/databases/(default)/documents/';
+export async function getDocument(path) {
   await auth.authStateReady();
   const user = auth.currentUser;
   if (!user) return new Response(null, { status: 401 });
-  const headers = { Authorization: 'Bearer ' + (await user.getIdToken()) };
-  return fetch(gateway + path, {
-    ...options,
-    headers,
-    credentials: 'omit',
+  return fetch(documents + path, {
+    headers: { Authorization: 'Bearer ' + (await user.getIdToken()) },
     cache: 'no-store',
+    credentials: 'omit',
     redirect: 'error',
   });
+}
+export async function hasAccess(user) {
+  if (!user) return false;
+  const response = await getDocument('membres/' + encodeURIComponent(user.uid));
+  if (response.ok) return true;
+  if ([401, 403, 404].includes(response.status)) return false;
+  throw new Error(
+    'La vérification de votre accès est momentanément indisponible. Réessayez plus tard.',
+  );
 }
